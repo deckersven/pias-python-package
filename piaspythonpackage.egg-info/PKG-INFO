@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: piaspythonpackage
+Version: 0.1.0
+Summary: Eine Sammlung nützlicher Funktionen
+Home-page: 
+Author: Sven Decker
+Author-email: sven.decker@jobrad.org
+Classifier: Programming Language :: Python :: 3
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.6
+Description-Content-Type: text/markdown
+Requires-Dist: sqlalchemy
+Requires-Dist: pandas
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description-content-type
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
