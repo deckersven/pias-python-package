@@ -13,6 +13,8 @@ setup(
     install_requires=[                     # Abhängigkeiten, falls es welche gibt
         "sqlalchemy",
         "pandas",
+        "python-dotenv",
+        "psycopg2-binary",
         # Weitere Abhängigkeiten hier auflisten
     ],
     classifiers=[                          # Informationen über das Package

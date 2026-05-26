@@ -11,6 +11,8 @@ Requires-Python: >=3.6
 Description-Content-Type: text/markdown
 Requires-Dist: sqlalchemy
 Requires-Dist: pandas
+Requires-Dist: python-dotenv
+Requires-Dist: psycopg2-binary
 Dynamic: author
 Dynamic: author-email
 Dynamic: classifier

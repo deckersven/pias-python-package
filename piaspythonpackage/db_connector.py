@@ -1,36 +1,43 @@
+import os
 import sqlalchemy as sql
+from dotenv import load_dotenv
 
-def create_postgres_engine(username: str, password: str, host: str = "prd-postgres-replica.service.jobrad.org", port: int = 5432, database: str = "leaserad_production"):
+
+def create_postgres_engine(echo: bool = False):
     """
-    Erstellt eine SQLAlchemy-Engine für eine Verbindung zu einer PostgreSQL-Datenbank.
+    Erstellt eine SQLAlchemy-Engine für PostgreSQL aus Umgebungsvariablen.
 
-    :param username: Der Benutzername für die PostgreSQL-Datenbank.
-    :param password: Das Passwort für die PostgreSQL-Datenbank.
-    :param host: Der Hostname der Datenbank (Standard ist "localhost").
-    :param port: Der Port der Datenbank (Standard ist 5432).
-    :param database: Der Name der Datenbank (Standard ist "postgres").
+    Lädt automatisch eine `.env`-Datei aus dem aktuellen Arbeitsverzeichnis
+    (oder einem übergeordneten Verzeichnis). Erwartete Variablen:
+
+        DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME, DB_SSLMODE
+
+    :param echo: SQLAlchemy echo-Flag (gibt alle SQL-Statements aus).
     :return: Eine SQLAlchemy-Engine.
     """
-    try:
-        # Verbindung-URL für PostgreSQL im Format:
-        # postgresql://username:password@host:port/database
-        connection_url = f"postgresql://{username}:{password}@{host}:{port}/{database}?sslmode=require"
-        # engine = sql.create_engine("postgresql://leaserad_ro:QOZnquU4oCFtwRtplA@prd-postgres-replica.service.jobrad.org:5432/leaserad_production?sslmode=require")
+    load_dotenv()
 
-        # Erstellen der Engine
-        engine = sql.create_engine(connection_url)
-        return engine
-    except Exception as e:
-        # Fehlerbehandlung
-        raise ValueError(f"Fehler beim Erstellen der Engine: {e}")
+    user = os.getenv("DB_USER")
+    password = os.getenv("DB_PASSWORD")
+    host = os.getenv("DB_HOST", "localhost")
+    port = int(os.getenv("DB_PORT", 5432))
+    database = os.getenv("DB_NAME")
+    sslmode = os.getenv("DB_SSLMODE")
+
+    if database is None:
+        raise ValueError("DB_NAME muss in der .env gesetzt sein")
+
+    url = f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{database}"
+    if sslmode:
+        url += f"?sslmode={sslmode}"
+
+    return sql.create_engine(url, echo=echo)
 
 
 def create_metadata():
     return sql.MetaData()
 
+
 def create_tabledata(tablename: str, metadata: sql.MetaData, engine: sql.engine.Engine):
     table = sql.Table(tablename, metadata, autoload_with=engine)
     return table
-
-
-
