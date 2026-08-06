@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="piaspythonpackage",                      # Name des Packages
+    name="dataanalyticspythonpackage",                      # Name des Packages
     version="0.1.0",                       # Version des Packages
     description="Eine Sammlung nützlicher Funktionen",
     long_description=open("README.md").read(),  # Lies die Beschreibung aus README.md
